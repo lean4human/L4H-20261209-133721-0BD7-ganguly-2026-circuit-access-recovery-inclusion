@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(G\\) be a finite simple graph with \\(n\\) vertices and let \\(d\\) be a dealer vertex. Write \\(L(G)\\) for the binary Lagrangian matroid represented by \\([I_n\\mid M]\\), where \\(M\\) is the adjacency matrix over \\(\\mathbb F_2\\).",
+      "id": "simple_graph_and_dealer",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n),\n    GangulyCircuitAccess.quantumAccess (G.adjMatrix (ZMod 2)) d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each admissible circuit meeting \\(\\{d,d^*\\}\\), identify each vertex label with its starred copy and remove \\(d\\) from the resulting support. Let \\(\\Gamma^{\\rm circ}_{L(G),d}\\) be the upward closure of these player supports on \\(V(G)\\setminus\\{d\\}\\).",
+      "id": "projected_circuit_supports",
+      "lean_fragment": "def GangulyCircuitAccess.oddNeighbourhood {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (Y : Finset (Fin n)) : Finset (Fin n) :=\n  Finset.univ.filter fun i => (∑ j ∈ Y, M i j) ≠ 0\n\nopen GangulyCircuitAccess\n\n/-- The primitive Eulerian sets of Theorem 5 index the admissible circuits. -/\ndef GangulyCircuitAccess.primitiveEulerian {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (Y : Finset (Fin n)) : Prop :=\n  Y.Nonempty ∧ Disjoint Y (oddNeighbourhood M Y) ∧\n    ∀ Z : Finset (Fin n), Z.Nonempty → Z ⊆ Y → Z ≠ Y →\n      ¬ oddNeighbourhood M Z ⊆ oddNeighbourhood M Y\n\n/-- A player set contains the projected support of a circuit through the dealer. -/\ndef GangulyCircuitAccess.circuitAuthorized {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (d : Fin n) (A : Finset (Fin n)) : Prop :=\n  d ∉ A ∧ ∃ Y : Finset (Fin n), primitiveEulerian M Y ∧\n    d ∈ Y ∪ oddNeighbourhood M Y ∧ (Y ∪ oddNeighbourhood M Y).erase d ⊆ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The circuit family must be nonempty, and any two members, including two copies of the same member, must intersect. It is monotone on the player set by construction. The family is formed from circuits of \\([I_n\\mid M]\\) with at most one column from each pair.",
+      "id": "quantum_access_antecedent",
+      "lean_fragment": "def GangulyCircuitAccess.quantumAccess {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (d : Fin n) : Prop :=\n  (∃ A : Finset (Fin n), circuitAuthorized M d A) ∧\n    ∀ A B : Finset (Fin n), circuitAuthorized M d A → circuitAuthorized M d B →\n      (A ∩ B).Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The access hypothesis forces \\(d\\) to have a neighbour, since an isolated dealer's singleton circuit has empty player support. Thus the dealer is surjective, as in Corollary 5. If \\(\\lvert G\\rangle\\) is the graph state, the encoding is \\(V_d\\lvert s\\rangle=\\sqrt{2}(\\langle s\\rvert_d\\otimes I)\\lvert G\\rangle\\) for \\(s\\in\\{0,1\\}\\).",
+      "id": "normalized_dealer_slice",
+      "lean_fragment": "/-- Computational-basis labels on a set of vertices. -/\nabbrev GangulyCircuitAccess.Config {n : ℕ} (A : Finset (Fin n)) :=\n  (i : A) → Fin 2\n\nabbrev GangulyCircuitAccess.discarded {n : ℕ} (d : Fin n) (A : Finset (Fin n)) :=\n  (Finset.univ.erase d) \\ A\n\n/-- Form the bits on the full graph from the dealer, retained and discarded bits. -/\ndef GangulyCircuitAccess.fullBits {n : ℕ} (d : Fin n) (A : Finset (Fin n))\n    (s : Fin 2) (x : Config A) (z : Config (discarded d A)) (i : Fin n) : Fin 2 :=\n  if i = d then s\n  else if h : i ∈ A then x ⟨i, h⟩\n  else if h : i ∈ discarded d A then z ⟨i, h⟩\n  else 0\n\n/-- The computational-basis entry of the dealer slice, normalized as in Proposition 8(3). -/\nnoncomputable def GangulyCircuitAccess.sliceEntry {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n) (A : Finset (Fin n))\n    (s : Fin 2) (x : Config A) (z : Config (discarded d A)) : ℂ :=\n  let b := fullBits d A s x z\n  let phase : ℕ := ∑ i : Fin n, ∑ j : Fin n,\n    if i < j ∧ G.Adj i j then (b i).val * (b j).val else 0\n  (-1 : ℂ) ^ phase / (Real.sqrt ((2 : ℝ) ^ (n - 1)) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose this family is a quantum access structure. Must every \\(A\\in\\Gamma^{\\rm circ}_{L(G),d}\\) admit a single completely positive trace-preserving recovery map \\(R_A\\) for the dealer-slice encoding \\(V_d\\) of the binary graph state, so that\n\\[\n R_A\\!\\left(\\operatorname{Tr}_{V(G)\\setminus(A\\cup\\{d\\})}(V_d\\rho V_d^\\dagger)\\right)=\\rho\n \\quad\\text{for every }\\rho\\in M_2(\\mathbb C)?\n\\]",
+      "id": "discarded_trace_and_recovery_channel",
+      "lean_fragment": "noncomputable def GangulyCircuitAccess.reducedEncoding {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n) (A : Finset (Fin n))\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Config A) (Config A) ℂ :=\n  fun x y => ∑ z : Config (discarded d A), ∑ s : Fin 2, ∑ t : Fin 2,\n    sliceEntry G d A s x z * ρ s t * star (sliceEntry G d A t y z)\n\n/-- One completely positive trace-preserving map recovers every logical matrix. -/\ndef GangulyCircuitAccess.reconstructs {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n) (A : Finset (Fin n)) : Prop :=\n  ∃ R : CompletelyPositiveMap (CStarMatrix (Config A) (Config A) ℂ)\n      (CStarMatrix (Fin 2) (Fin 2) ℂ),\n    (∀ σ : CStarMatrix (Config A) (Config A) ℂ, Matrix.trace (R σ) = Matrix.trace σ) ∧\n    ∀ ρ : Matrix (Fin 2) (Fin 2) ℂ,\n      R (CStarMatrix.ofMatrix (reducedEncoding G d A ρ)) = CStarMatrix.ofMatrix ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, does \\(\\Gamma^{\\rm circ}_{L(G),d}\\subseteq\\Gamma^{\\rm rec}_{d}\\) hold for every such graph and dealer?",
+      "id": "direction_of_inclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n),\n    GangulyCircuitAccess.quantumAccess (G.adjMatrix (ZMod 2)) d →\n    ∀ A : Finset (Fin n), GangulyCircuitAccess.circuitAuthorized (G.adjMatrix (ZMod 2)) d A →\n      GangulyCircuitAccess.reconstructs G d A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4fffd77fc3ff4eb7ff5c892fda07e2a136163879",
+  "reading": {
+    "en": {
+      "contribution": "The proposition states inclusion of the circuit-induced family in the recovery family for every finite simple binary graph and dealer satisfying the access premise. It spells out the normalized dealer slice, partial trace and a single recovery channel for each authorized set.",
+      "credit": "Sayantan Ganguly poses the implication in arXiv:2611.27300v2, Section VI, Problem 2 and records the small-order inclusion in Table I. TrureTuring contributors supply the separate seven-vertex refutation recorded as GangulyCircuitAccess.result.",
+      "motivation": "The question asks whether the no-cloning intersection condition on circuit supports suffices for operational recovery from the shares of the same graph state.",
+      "statement": "Let \\(G\\) be a finite simple graph with \\(n\\) vertices and let \\(d\\) be a dealer vertex. Write \\(L(G)\\) for the binary Lagrangian matroid represented by \\([I_n\\mid M]\\), where \\(M\\) is the adjacency matrix over \\(\\mathbb F_2\\). For each admissible circuit meeting \\(\\{d,d^*\\}\\), identify each vertex label with its starred copy and remove \\(d\\) from the resulting support. Let \\(\\Gamma^{\\rm circ}_{L(G),d}\\) be the upward closure of these player supports on \\(V(G)\\setminus\\{d\\}\\).\n\nSuppose this family is a quantum access structure. Must every \\(A\\in\\Gamma^{\\rm circ}_{L(G),d}\\) admit a single completely positive trace-preserving recovery map \\(R_A\\) for the dealer-slice encoding \\(V_d\\) of the binary graph state, so that\n\\[\n R_A\\!\\left(\\operatorname{Tr}_{V(G)\\setminus(A\\cup\\{d\\})}(V_d\\rho V_d^\\dagger)\\right)=\\rho\n \\quad\\text{for every }\\rho\\in M_2(\\mathbb C)?\n\\]\nEquivalently, does \\(\\Gamma^{\\rm circ}_{L(G),d}\\subseteq\\Gamma^{\\rm rec}_{d}\\) hold for every such graph and dealer?",
+      "title": "Does circuit authorization imply recovery for simple graph states? (Ganguly, Problem 2)"
+    },
+    "zh": {
+      "contribution": "命题对所有有限简单二元图和庄家逐一陈述此包含关系，并把庄家切片的归一化、丢弃玩家的偏迹以及每个授权集合的统一恢复信道写入目标。",
+      "credit": "Sayantan Ganguly 在 arXiv:2611.27300v2 第 VI 节问题 2 提出该问题，在表 I 记录小规模图的包含关系。TrureTuring 贡献者用七顶点简单图给出独立否证，固定声明为 GangulyCircuitAccess.result。",
+      "motivation": "原题询问回路诱导族的两两相交条件能否保证每个回路授权集合都能从同一图态所分配的份额恢复秘密。",
+      "statement": "设 \\(G\\) 是有 \\(n\\) 个顶点的有限简单图，\\(d\\) 是庄家顶点。记 \\(M\\) 为 \\(\\mathbb F_2\\) 上的邻接矩阵，\\(L(G)\\) 为由 \\([I_n\\mid M]\\) 表示的二元拉格朗日拟阵。对每个与 \\(\\{d,d^*\\}\\) 相交的容许回路，将带星标的顶点与相应的顶点认同，再从所得支撑中去掉 \\(d\\)。记 \\(\\Gamma^{\\rm circ}_{L(G),d}\\) 为这些玩家支撑在 \\(V(G)\\setminus\\{d\\}\\) 上的向上闭包。\n\n假设该集合族是量子访问结构。对每个 \\(A\\in\\Gamma^{\\rm circ}_{L(G),d}\\)，二元图态的庄家切片编码 \\(V_d\\) 是否都有一个完全正且保迹的恢复映射 \\(R_A\\)，满足\n\\[\n R_A\\!\\left(\\operatorname{Tr}_{V(G)\\setminus(A\\cup\\{d\\})}(V_d\\rho V_d^\\dagger)\\right)=\\rho\n \\quad\\text{对所有 }\\rho\\in M_2(\\mathbb C)\\text{ 成立}？\n\\]\n等价地，对每个满足该条件的图和庄家，是否有 \\(\\Gamma^{\\rm circ}_{L(G),d}\\subseteq\\Gamma^{\\rm rec}_{d}\\)？",
+      "title": "简单图态的回路授权集合都能恢复秘密吗？（Ganguly，问题 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-133721-0BD7-ganguly-2026-circuit-access-recovery-inclusion",
+  "review_scope": {
+    "boundary_cases": "There is no dealer at n equal to zero. An isolated dealer violates self-intersection via its empty player support. The finite configuration sums also include the case of the empty discarded set.",
+    "correspondence": {
+      "conclusion": "Every circuit-authorized player set has one completely positive trace-preserving map that recovers each logical matrix after tracing out the unretained players.",
+      "correspondence": "Binary adjacency sums give the odd neighbourhood in Theorem 5. The resulting support test matches circuit membership in Definition 3. The explicit edge signs and partial trace implement Proposition 8 and Definition 2 on finite matrices.",
+      "definitions": "Definition 3 and Theorem 5 give the projected dealer-circuit supports and their monotone closure. Definition 2 and Proposition 8 give operational authorization for the graph-state dealer-slice encoding.",
+      "hypotheses": "The domain is finite simple binary graphs. The selected dealer’s circuit-induced family is nonempty and pairwise intersecting, with monotonicity supplied by its construction.",
+      "reviewer": "site-review-0kK0-GT07LYIrF7nPhuNLfxTyJjrJsA2Wt83Z5cwjg4",
+      "scope": "This request covers the unrestricted inclusion in Problem 2. Table I supplies bounded context, Example 6 supplies context for looped graphs, and Problem 3 asks a separate equality characterization.",
+      "source_statement": "ArXiv:2611.27300v2, Section VI, Problem 2, printed page 22, asks whether the quantum access property implies inclusion in the operational recovery family for simple graph states."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib. Its mathematical interpretation uses Ganguly’s Definition 2, Definition 3, Lemma 9, Theorem 5, Proposition 8, Theorem 9 and Corollary 5.",
+    "domains": "Vertices are indexed by Fin n and players omit the chosen dealer. Adjacency has coefficients in the binary field, player configurations are bit assignments, and logical and share algebras are complex matrices.",
+    "nonvacuity": "The one-edge graph qualifies for either dealer, as recorded in Table I. The selected slice encodes a qubit and the recovery quantifier includes off-diagonal logical inputs.",
+    "preparer": "site-publication-4fffd77fc3ff4eb7ff5c892fda07e2a136163879",
+    "reviewer": "site-review-0kK0-GT07LYIrF7nPhuNLfxTyJjrJsA2Wt83Z5cwjg4",
+    "source_sha256": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea",
+    "target_digest": "4cd656cd3b40eb4fa6300de87d974c6bd5367e0559b3e3f60dc4715ed762e26a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sayantan Ganguly"
+    ],
+    "locator": "arXiv:2611.27300v2, Section VI, Problem 2 (printed p. 22).",
+    "path": "README.md",
+    "prior_credit": "Ganguly reports inclusion through six vertices in Table I and gives a looped-graph counterexample in Example 6. The TrureTuring contributors refute the universal simple-graph implication in GangulyCircuitAccess.result with a seven-vertex simple graph.",
+    "revision": "4fffd77fc3ff4eb7ff5c892fda07e2a136163879",
+    "sha256": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea"
+  },
+  "source_digest": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea",
+  "sources": {
+    "README.md": {
+      "sha256": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators CStarAlgebra ComplexOrder MatrixOrder\n\n/-- The odd neighbourhood of a vertex set in the binary adjacency matrix. -/\ndef GangulyCircuitAccess.oddNeighbourhood {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (Y : Finset (Fin n)) : Finset (Fin n) :=\n  Finset.univ.filter fun i => (∑ j ∈ Y, M i j) ≠ 0\n\nopen GangulyCircuitAccess\n\n/-- The primitive Eulerian sets of Theorem 5 index the admissible circuits. -/\ndef GangulyCircuitAccess.primitiveEulerian {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (Y : Finset (Fin n)) : Prop :=\n  Y.Nonempty ∧ Disjoint Y (oddNeighbourhood M Y) ∧\n    ∀ Z : Finset (Fin n), Z.Nonempty → Z ⊆ Y → Z ≠ Y →\n      ¬ oddNeighbourhood M Z ⊆ oddNeighbourhood M Y\n\n/-- A player set contains the projected support of a circuit through the dealer. -/\ndef GangulyCircuitAccess.circuitAuthorized {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (d : Fin n) (A : Finset (Fin n)) : Prop :=\n  d ∉ A ∧ ∃ Y : Finset (Fin n), primitiveEulerian M Y ∧\n    d ∈ Y ∪ oddNeighbourhood M Y ∧ (Y ∪ oddNeighbourhood M Y).erase d ⊆ A\n\n/-- The circuit family is upward closed on player sets by construction. -/\ndef GangulyCircuitAccess.quantumAccess {n : ℕ}\n    (M : Matrix (Fin n) (Fin n) (ZMod 2)) (d : Fin n) : Prop :=\n  (∃ A : Finset (Fin n), circuitAuthorized M d A) ∧\n    ∀ A B : Finset (Fin n), circuitAuthorized M d A → circuitAuthorized M d B →\n      (A ∩ B).Nonempty\n\n/-- Computational-basis labels on a set of vertices. -/\nabbrev GangulyCircuitAccess.Config {n : ℕ} (A : Finset (Fin n)) :=\n  (i : A) → Fin 2\n\nabbrev GangulyCircuitAccess.discarded {n : ℕ} (d : Fin n) (A : Finset (Fin n)) :=\n  (Finset.univ.erase d) \\ A\n\n/-- Form the bits on the full graph from the dealer, retained and discarded bits. -/\ndef GangulyCircuitAccess.fullBits {n : ℕ} (d : Fin n) (A : Finset (Fin n))\n    (s : Fin 2) (x : Config A) (z : Config (discarded d A)) (i : Fin n) : Fin 2 :=\n  if i = d then s\n  else if h : i ∈ A then x ⟨i, h⟩\n  else if h : i ∈ discarded d A then z ⟨i, h⟩\n  else 0\n\n/-- The computational-basis entry of the dealer slice, normalized as in Proposition 8(3). -/\nnoncomputable def GangulyCircuitAccess.sliceEntry {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n) (A : Finset (Fin n))\n    (s : Fin 2) (x : Config A) (z : Config (discarded d A)) : ℂ :=\n  let b := fullBits d A s x z\n  let phase : ℕ := ∑ i : Fin n, ∑ j : Fin n,\n    if i < j ∧ G.Adj i j then (b i).val * (b j).val else 0\n  (-1 : ℂ) ^ phase / (Real.sqrt ((2 : ℝ) ^ (n - 1)) : ℂ)\n\n/-- The partial trace of the encoded matrix over the discarded players. -/\nnoncomputable def GangulyCircuitAccess.reducedEncoding {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n) (A : Finset (Fin n))\n    (ρ : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Config A) (Config A) ℂ :=\n  fun x y => ∑ z : Config (discarded d A), ∑ s : Fin 2, ∑ t : Fin 2,\n    sliceEntry G d A s x z * ρ s t * star (sliceEntry G d A t y z)\n\n/-- One completely positive trace-preserving map recovers every logical matrix. -/\ndef GangulyCircuitAccess.reconstructs {n : ℕ}\n    (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n) (A : Finset (Fin n)) : Prop :=\n  ∃ R : CompletelyPositiveMap (CStarMatrix (Config A) (Config A) ℂ)\n      (CStarMatrix (Fin 2) (Fin 2) ℂ),\n    (∀ σ : CStarMatrix (Config A) (Config A) ℂ, Matrix.trace (R σ) = Matrix.trace σ) ∧\n    ∀ ρ : Matrix (Fin 2) (Fin 2) ℂ,\n      R (CStarMatrix.ofMatrix (reducedEncoding G d A ρ)) = CStarMatrix.ofMatrix ρ\n\n/-- Ganguly, Section VI, Problem 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (d : Fin n),\n    GangulyCircuitAccess.quantumAccess (G.adjMatrix (ZMod 2)) d →\n    ∀ A : Finset (Fin n), GangulyCircuitAccess.circuitAuthorized (G.adjMatrix (ZMod 2)) d A →\n      GangulyCircuitAccess.reconstructs G d A\n",
+    "state": "preparing",
+    "target_digest": "4cd656cd3b40eb4fa6300de87d974c6bd5367e0559b3e3f60dc4715ed762e26a"
+  },
+  "target_id": "proposition"
+}
