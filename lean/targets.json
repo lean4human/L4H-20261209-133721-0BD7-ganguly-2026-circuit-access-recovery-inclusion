@@ -24,6 +24,30 @@
           "value": "这个包含关系检验回路诱导族的两两相交条件能否保证族中的每个集合都能用手中的图态份额恢复秘密。"
         }
       },
+      "review": {
+        "boundary_cases": "There is no dealer at n equal to zero. An isolated dealer violates self-intersection via its empty player support. The finite configuration sums also include the case of the empty discarded set.",
+        "correspondence": {
+          "conclusion": "Every circuit-authorized player set has one completely positive trace-preserving map that recovers each logical matrix after tracing out the unretained players.",
+          "correspondence": "Binary adjacency sums give the odd neighbourhood in Theorem 5. The resulting support test matches circuit membership in Definition 3. The explicit edge signs and partial trace implement Proposition 8 and Definition 2 on finite matrices.",
+          "definitions": "Definition 3 and Theorem 5 give the projected dealer-circuit supports and their monotone closure. Definition 2 and Proposition 8 give operational authorization for the graph-state dealer-slice encoding.",
+          "hypotheses": "The domain is finite simple binary graphs. The selected dealer’s circuit-induced family is nonempty and pairwise intersecting, with monotonicity supplied by its construction.",
+          "reviewer": "site-review-0kK0-GT07LYIrF7nPhuNLfxTyJjrJsA2Wt83Z5cwjg4",
+          "scope": "This request covers the unrestricted inclusion in Problem 2. Table I supplies bounded context, Example 6 supplies context for looped graphs, and Problem 3 asks a separate equality characterization.",
+          "source_statement": "ArXiv:2611.27300v2, Section VI, Problem 2, printed page 22, asks whether the quantum access property implies inclusion in the operational recovery family for simple graph states."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib. Its mathematical interpretation uses Ganguly’s Definition 2, Definition 3, Lemma 9, Theorem 5, Proposition 8, Theorem 9 and Corollary 5.",
+        "domains": "Vertices are indexed by Fin n and players omit the chosen dealer. Adjacency has coefficients in the binary field, player configurations are bit assignments, and logical and share algebras are complex matrices.",
+        "evidence": {
+          "audit_sha256": "ffc565a9aa14259ac004e2330a0e230274603b85e8fdefa876bdc40f9a4fd8d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47614e6c48e12b6f08bf8a139d891fadbe354ff86ba80734427a4c043f896622"
+        },
+        "nonvacuity": "The one-edge graph qualifies for either dealer, as recorded in Table I. The selected slice encodes a qubit and the recovery quantifier includes off-diagonal logical inputs.",
+        "preparer": "site-publication-4fffd77fc3ff4eb7ff5c892fda07e2a136163879",
+        "reviewer": "site-review-0kK0-GT07LYIrF7nPhuNLfxTyJjrJsA2Wt83Z5cwjg4",
+        "source_sha256": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea",
+        "target_digest": "4cd656cd3b40eb4fa6300de87d974c6bd5367e0559b3e3f60dc4715ed762e26a"
+      },
       "source": {
         "authors": [
           "Sayantan Ganguly"
@@ -34,7 +58,7 @@
         "revision": "4fffd77fc3ff4eb7ff5c892fda07e2a136163879",
         "sha256": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4cd656cd3b40eb4fa6300de87d974c6bd5367e0559b3e3f60dc4715ed762e26a"
     }
   }
