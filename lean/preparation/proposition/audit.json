@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 admits no dealer. Disconnected simple graphs are in scope, consistent with the dealer-component discussion after Table I on page 20.",
+      "clause": "simple_graph_and_dealer",
+      "conclusion": "The outer binders make the inclusion assertion universal over the graph-dealer pairs in the source question.",
+      "definitions": "SimpleGraph gives symmetric loopless adjacency. Its ZMod 2 adjacency matrix is the binary second block of the paper’s representation [I_n | M].",
+      "dependencies": "Section II-E identifies the graph state with the row space of the paired matrix. Theorem 5 specializes its circuits to simple graphs over the binary field.",
+      "hypotheses": "The graph is finite and simple. The DecidableRel instance supplies computable adjacency on the finite domain. The access premise is evaluated at the chosen dealer.",
+      "nonvacuity": "Table I on page 20 records the one-edge graph on two vertices and both choices of dealer as qualifying simple-graph instances.",
+      "quantifiers": "The binders range over every natural vertex count, each simple graph on Fin n, and each vertex d as dealer, as in Section VI Problem 2.",
+      "scope_and_credit": "Ganguly asks the finite simple-graph question in Section VI Problem 2. His looped graph in Example 6 belongs to the larger graph domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Definition 3 uses minimal player supports. Lemma 9 shows that taking the upward closure of the full finite support family yields the same authorized sets.",
+      "clause": "projected_circuit_supports",
+      "conclusion": "Theorem 5(1)–(2) sends Y to the circuit O(Y) together with the starred labels of Y. Erasing d from Y union O(Y) projects to the player support that must lie in A.",
+      "definitions": "The binary row sum over Y detects odd neighbour parity. A nonempty Y disjoint from its odd neighbourhood is Eulerian, and excluding smaller Z with contained odd neighbourhood gives primitivity.",
+      "dependencies": "Use the binary circuit correspondence in Theorem 5 and the finite monotone-closure equivalence of Definition 3 and Lemma 9.",
+      "hypotheses": "The union of Y and its odd neighbourhood must contain d. Authorization also requires d outside A, so A is a subset of the players.",
+      "nonvacuity": "Theorem 5 gives a primitive singleton for each vertex of a simple graph. For a dealer with neighbours, its singleton generates the nonempty support of all its neighbours.",
+      "quantifiers": "Authorization for a given A asks for at least one primitive Eulerian Y. The primitivity test considers every nonempty proper subset Z of Y.",
+      "scope_and_credit": "Ganguly’s Theorem 5 licenses the primitive Eulerian formulation of the binary circuit condition. Definition 3 identifies the projected-support family attributed there to references [4] and [7].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing A and B to coincide excludes an authorized empty set. For an isolated dealer its primitive singleton generates the empty player support, so the access condition fails.",
+      "clause": "quantum_access_antecedent",
+      "conclusion": "The antecedent is precisely a nonempty monotone quantum access structure with the no-cloning intersection condition from Section IV-A.",
+      "definitions": "The existential conjunct gives nonemptiness. The universal conjunct gives the nonempty intersection condition, and circuitAuthorized supplies monotonicity on the player set.",
+      "dependencies": "Section IV-A states the access axioms. Lemma 9 and Proposition 4 establish their equivalence with the support tests, which Theorem 5(3) specializes to the graph.",
+      "hypotheses": "The pairwise test applies to the circuit-induced family for the single chosen dealer while the outer target quantifies over all dealers.",
+      "nonvacuity": "On the one-edge graph the circuit supports through either dealer are all the singleton consisting of the other endpoint. The resulting family is nonempty and self-intersecting.",
+      "quantifiers": "There must exist an authorized set, and the intersection requirement ranges over every pair of authorized sets, allowing an identical pair.",
+      "scope_and_credit": "The local antecedent comes from Ganguly’s Section IV and Problem 2. The global property of a matroid being secret-sharing across all dealers is a separate definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A dealer implies n is positive, so n minus one counts the players. If the discarded set is empty, its configuration type has one element, the empty function.",
+      "clause": "normalized_dealer_slice",
+      "conclusion": "The coefficient is the graph-state amplitude after fixing the dealer bit and multiplying by the square root of two. Its denominator is sqrt(2^(n − 1)).",
+      "definitions": "Configuration labels are functions to Fin 2. fullBits combines d, A and the discarded players. The edge sum counts each undirected edge once and gives the graph-state sign.",
+      "dependencies": "Apply the binary graph-state convention of Section II-E and Proposition 8(2)–(3) for the dealer slice, using Corollary 5 for the dealer condition.",
+      "hypotheses": "For an authorized A the retained and discarded sets partition the players. The access condition forces a neighbour at d, which implies dealer surjectivity by Corollary 5.",
+      "nonvacuity": "The dealer on the one-edge graph is surjective by Corollary 5. The two normalized slices are the two orthogonal one-qubit X basis vectors, so the encoding has both logical basis states.",
+      "quantifiers": "For each graph and dealer and each split of the players into retained and discarded sets, the entry is evaluated for each dealer bit and each pair of player configurations.",
+      "scope_and_credit": "Ganguly’s graph-state dealer-shortening construction determines the encoding here. The computational basis is used to express its matrix entries.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When all players are retained the discarded trace sums over only the empty configuration, giving the unreduced isometric encoding.",
+      "clause": "discarded_trace_and_recovery_channel",
+      "conclusion": "Composing that map with the reduced encoding returns the original logical matrix for every input, as required by the channel identity in Definition 2.",
+      "definitions": "The shared z index on the two slice amplitudes contracts the discarded players, and the s and t indices multiply by the logical matrix and the adjoint slice.",
+      "dependencies": "Definition 2 defines operational authorization by the left-inverse channel equation. Proposition 8 supplies the graph-state encoding to which that equation is applied.",
+      "hypotheses": "The map from the retained share algebra to the logical qubit algebra is completely positive and preserves the matrix trace on every input.",
+      "nonvacuity": "The identity must hold on all four logical matrix units, including the off-diagonal units. This checks recovery of the full logical algebra.",
+      "quantifiers": "For each authorized A there exists one recovery map R. Both the trace-preserving condition and recovery identity quantify over their entire respective matrix algebras.",
+      "scope_and_credit": "This is operational recovery from the canonical dealer slice in Ganguly’s Definition 2, Proposition 8 and Theorem 9, with the chosen share set fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph-dealer pair whose circuit family fails the access premise imposes no recovery obligation. The quantifier has no upper bound on the vertex count.",
+      "clause": "direction_of_inclusion",
+      "conclusion": "The target asserts inclusion of the circuit-induced family in the operational recovery family, exactly the direction displayed in Section VI Problem 2.",
+      "definitions": "The family inclusion is represented by pointwise implication from circuitAuthorized membership to reconstructs membership.",
+      "dependencies": "The conclusion uses the circuit closure in Definition 3 and Theorem 5, and the recovery family of Definition 2 and Theorem 9 with Proposition 8’s encoding.",
+      "hypotheses": "The quantum access condition is a premise for the chosen dealer, and each use of reconstruction has the additional premise that the retained set is circuit-authorized.",
+      "nonvacuity": "Table I has qualifying simple graphs. Theorem 13 provides a qualifying strict-inclusion example, separating the inclusion in Problem 2 from the equality classification in Problem 3.",
+      "quantifiers": "For every graph and dealer satisfying quantumAccess, the final implication ranges over every player set A carrying circuit authorization.",
+      "scope_and_credit": "Ganguly poses the unrestricted simple-graph inclusion and records the finite check through six vertices. The separate TrureTuring result at the fixed revision addresses the disproof direction of Problem 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47614e6c48e12b6f08bf8a139d891fadbe354ff86ba80734427a4c043f896622",
+  "repository": "lean4human/L4H-20261209-133721-0BD7-ganguly-2026-circuit-access-recovery-inclusion",
+  "reviewer_operation": "site-review-0kK0-GT07LYIrF7nPhuNLfxTyJjrJsA2Wt83Z5cwjg4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the graph and dealer domain, circuit generation and projection, the full access antecedent, the normalized graph-state dealer slice, the partial trace and common recovery channel, and the direction of inclusion. The support closure matches Definition 3 by Lemma 9 and uses Theorem 5. The recovery condition uses Definition 2 and Proposition 8 after deriving dealer surjectivity with Corollary 5. Section VI Problem 2 states the unrestricted implication. Table I and Example 6 describe the finite simple-graph case and the looped-graph case respectively. The remaining Section VI questions concern graphical code parameters, equality for every dealer, and representation choice over larger fields.",
+  "source_digest": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea",
+  "target_id": "proposition"
+}
