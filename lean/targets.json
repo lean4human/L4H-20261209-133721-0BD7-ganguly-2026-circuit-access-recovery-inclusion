@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-133721-0BD7-ganguly-2026-circuit-access-recovery-inclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be a finite simple graph with \\(n\\) vertices and let \\(d\\) be a dealer vertex. Write \\(L(G)\\) for the binary Lagrangian matroid represented by \\([I_n\\mid M]\\), where \\(M\\) is the adjacency matrix over \\(\\mathbb F_2\\). For each admissible circuit meeting \\(\\{d,d^*\\}\\), identify each vertex label with its starred copy and remove \\(d\\) from the resulting support. Let \\(\\Gamma^{\\rm circ}_{L(G),d}\\) be the upward closure of these player supports on \\(V(G)\\setminus\\{d\\}\\).\n\nSuppose this family is a quantum access structure. Must every \\(A\\in\\Gamma^{\\rm circ}_{L(G),d}\\) admit a single completely positive trace-preserving recovery map \\(R_A\\) for the dealer-slice encoding \\(V_d\\) of the binary graph state, so that\n\\[\n R_A\\!\\left(\\operatorname{Tr}_{V(G)\\setminus(A\\cup\\{d\\})}(V_d\\rho V_d^\\dagger)\\right)=\\rho\n \\quad\\text{for every }\\rho\\in M_2(\\mathbb C)?\n\\]\nEquivalently, does \\(\\Gamma^{\\rm circ}_{L(G),d}\\subseteq\\Gamma^{\\rm rec}_{d}\\) hold for every such graph and dealer?",
+          "title": "Does circuit authorization imply recovery for simple graph states? (Ganguly, Problem 2)",
+          "value": "The inclusion asks whether pairwise intersection of the circuit-induced access family guarantees that every set in the family can recover the secret from the graph-state shares."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 是有 \\(n\\) 个顶点的有限简单图，\\(d\\) 是庄家顶点。记 \\(M\\) 为 \\(\\mathbb F_2\\) 上的邻接矩阵，\\(L(G)\\) 为由 \\([I_n\\mid M]\\) 表示的二元拉格朗日拟阵。对每个与 \\(\\{d,d^*\\}\\) 相交的容许回路，将带星标的顶点与相应的顶点认同，再从所得支撑中去掉 \\(d\\)。记 \\(\\Gamma^{\\rm circ}_{L(G),d}\\) 为这些玩家支撑在 \\(V(G)\\setminus\\{d\\}\\) 上的向上闭包。\n\n假设该集合族是量子访问结构。对每个 \\(A\\in\\Gamma^{\\rm circ}_{L(G),d}\\)，二元图态的庄家切片编码 \\(V_d\\) 是否都有一个完全正且保迹的恢复映射 \\(R_A\\)，满足\n\\[\n R_A\\!\\left(\\operatorname{Tr}_{V(G)\\setminus(A\\cup\\{d\\})}(V_d\\rho V_d^\\dagger)\\right)=\\rho\n \\quad\\text{对所有 }\\rho\\in M_2(\\mathbb C)\\text{ 成立}？\n\\]\n等价地，对每个满足该条件的图和庄家，是否有 \\(\\Gamma^{\\rm circ}_{L(G),d}\\subseteq\\Gamma^{\\rm rec}_{d}\\)？",
+          "title": "简单图态的回路授权集合都能恢复秘密吗？（Ganguly，问题 2）",
+          "value": "这个包含关系检验回路诱导族的两两相交条件能否保证族中的每个集合都能用手中的图态份额恢复秘密。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sayantan Ganguly"
+        ],
+        "locator": "arXiv:2611.27300v2, Section VI, Problem 2 (printed p. 22).",
+        "path": "README.md",
+        "prior_credit": "Ganguly reports inclusion through six vertices in Table I and gives a looped-graph counterexample in Example 6. The TrureTuring contributors refute the universal simple-graph implication in GangulyCircuitAccess.result with a seven-vertex simple graph.",
+        "revision": "4fffd77fc3ff4eb7ff5c892fda07e2a136163879",
+        "sha256": "d52652389e83716d757e381d45d0860e9b8bbe1e952ad3bde42f0883cff81aea"
+      },
+      "state": "preparing",
+      "target_digest": "4cd656cd3b40eb4fa6300de87d974c6bd5367e0559b3e3f60dc4715ed762e26a"
+    }
+  }
 }
